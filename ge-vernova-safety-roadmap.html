@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Safety Transformation Roadmap | GE Vernova Pensacola</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --safety-orange: #FF6B35;
+            --safety-yellow: #FFC759;
+            --dark: #0D1B2A;
+            --light: #F8F9FA;
+            --accent: #D4AF37;
+            --success: #4CAF50;
+            --purple: #6B5B95;
+            --text: #1E293B;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0D1B2A 0%, #1B3A52 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(13, 27, 42, 0.98);
+            backdrop-filter: blur(15px);
+            border-bottom: 4px solid var(--safety-orange);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            color: var(--light);
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: var(--safety-yellow);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .safety-badge {
+            background: linear-gradient(135deg, var(--safety-orange), #E85A2F);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(255, 107, 53, 0.7); }
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            border: 2px solid var(--safety-orange);
+            color: var(--safety-yellow);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+            font-weight: 900;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-highlight {
+            color: var(--safety-orange);
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--light);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 4rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--safety-orange);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        .content {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--safety-orange), #E85A2F);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Vision Comparison */
+        .vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .vision-card {
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid #E8EAED;
+            transition: all 0.3s ease;
+        }
+
+        .vision-card.current {
+            background: #FEF2F2;
+            border-color: #FCA5A5;
+        }
+
+        .vision-card.future {
+            background: #F0FDF4;
+            border-color: #86EFAC;
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.2);
+            transform: scale(1.02);
+        }
+
+        .vision-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .vision-card.current .vision-label {
+            color: #DC2626;
+        }
+
+        .vision-card.future .vision-label {
+            color: #16A34A;
+        }
+
+        .vision-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .vision-card.current .vision-title {
+            color: #991B1B;
+        }
+
+        .vision-card.future .vision-title {
+            color: #15803D;
+        }
+
+        .vision-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .vision-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .vision-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .vision-card.current .vision-list li:before {
+            color: #DC2626;
+        }
+
+        .vision-card.future .vision-list li:before {
+            color: #16A34A;
+        }
+
+        /* Safety Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: linear-gradient(135deg, #F8F9FA 0%, #E8EAED 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card:hover {
+            border-color: var(--safety-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .pillar-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(255, 107, 53, 0.1);
+            line-height: 1;
+        }
+
+        .pillar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar-description {
+            color: #475569;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .pillar-impact {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--safety-orange);
+        }
+
+        .pillar-impact-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .pillar-impact-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--safety-orange);
+        }
+
+        /* Roadmap Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 3rem 0;
+        }
+
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--safety-orange), var(--success));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-number {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--safety-orange), #E85A2F);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.5);
+            z-index: 10;
+        }
+
+        .timeline-content {
+            background: white;
+            border: 2px solid #E8EAED;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .phase-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--safety-orange);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-duration {
+            color: #64748B;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .phase-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .phase-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .phase-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #2C4F6D 100%);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .cta-section h3 {
+            color: var(--light);
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--safety-orange), #E85A2F);
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4);
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .vision-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 70px;
+            }
+            
+            .timeline-number {
+                left: 30px;
+                transform: none;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 1;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-number {
+                left: 30px;
+                right: auto;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GE Vernova Pensacola</h1>
+                    <p>AI Safety Transformation Roadmap</p>
+                </div>
+                <div class="safety-badge">🛡️ Safety First Initiative</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-label">Preliminary Framework</div>
+            <h2>Transform Safety from <span class="hero-highlight">Reactive</span><br>to <span class="hero-highlight">Predictive</span></h2>
+            <p>An AI-powered approach to preventing incidents before they happen, protecting your people, and building a culture of proactive safety excellence.</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Incident Reduction</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Risk Monitoring</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Coverage</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">Real-time</div>
+                <div class="stat-label">Intervention</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h3 class="section-title">
+                <span class="section-icon">🎯</span>
+                The Vision
+            </h3>
+            <p class="section-subtitle">Moving from lagging indicators to predictive intelligence</p>
+
+            <div class="vision-grid">
+                <div class="vision-card current">
+                    <div class="vision-label">Current State</div>
+                    <h4 class="vision-title">Reactive Safety</h4>
+                    <ul class="vision-list">
+                        <li>Incident reports after the fact</li>
+                        <li>Manual safety audits and inspections</li>
+                        <li>Compliance-focused training</li>
+                        <li>Near-misses identified retrospectively</li>
+                        <li>Limited visibility into risk patterns</li>
+                    </ul>
+                </div>
+
+                <div class="vision-card future">
+                    <div class="vision-label">Future State</div>
+                    <h4 class="vision-title">Predictive Safety</h4>
+                    <ul class="vision-list">
+                        <li>Real-time risk detection and intervention</li>
+                        <li>AI-powered continuous monitoring</li>
+                        <li>Personalized, adaptive training</li>
+                        <li>Incidents prevented before they occur</li>
+                        <li>Complete visibility into safety patterns</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h3 class="section-title">
+                <span class="section-icon">🔬</span>
+                Three AI Safety Pillars
+            </h3>
+            <p class="section-subtitle">Core technologies that will transform your safety operations</p>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-number">1</div>
+                    <div class="pillar-icon">👁️</div>
+                    <h4 class="pillar-title">Computer Vision Safety</h4>
+                    <p class="pillar-description">Real-time monitoring of production floors to identify unsafe conditions, PPE violations, and hazardous situations before they escalate into incidents.</p>
+                    <div class="pillar-impact">
+                        <div class="pillar-impact-label">Projected Impact</div>
+                        <div class="pillar-impact-value">60-85% fewer incidents</div>
+                    </div>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-number">2</div>
+                    <div class="pillar-icon">📊</div>
+                    <h4 class="pillar-title">Predictive Risk Analytics</h4>
+                    <p class="pillar-description">Pattern recognition across historical incidents, near-misses, and environmental factors to predict and prevent high-risk scenarios.</p>
+                    <div class="pillar-impact">
+                        <div class="pillar-impact-label">Projected Impact</div>
+                        <div class="pillar-impact-value">40-60% risk reduction</div>
+                    </div>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-number">3</div>
+                    <div class="pillar-icon">🎓</div>
+                    <h4 class="pillar-title">Adaptive Safety Training</h4>
+                    <p class="pillar-description">Personalized training based on role-specific risk patterns, ensuring every team member has the knowledge they need when they need it.</p>
+                    <div class="pillar-impact">
+                        <div class="pillar-impact-label">Projected Impact</div>
+                        <div class="pillar-impact-value">70% faster competency</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h3 class="section-title">
+                <span class="section-icon">🗺️</span>
+                Implementation Roadmap
+            </h3>
+            <p class="section-subtitle">A phased approach to delivering immediate safety value while building toward comprehensive transformation</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <div class="phase-label">Phase 1</div>
+                        <h4 class="phase-title">Assessment & Foundation</h4>
+                        <div class="phase-duration">Months 1-2</div>
+                        <ul class="phase-list">
+                            <li>Comprehensive safety data audit (incidents, near-misses, environmental factors)</li>
+                            <li>Infrastructure readiness assessment (cameras, sensors, data systems)</li>
+                            <li>Identify highest-impact use cases and risk areas</li>
+                            <li>Establish baseline metrics and success criteria</li>
+                            <li>Stakeholder alignment and change management planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <div class="phase-label">Phase 2</div>
+                        <h4 class="phase-title">Pilot Deployment</h4>
+                        <div class="phase-duration">Months 3-5</div>
+                        <ul class="phase-list">
+                            <li>Deploy computer vision system in one high-risk production area</li>
+                            <li>Implement PPE compliance monitoring and real-time alerts</li>
+                            <li>Build initial predictive models using historical incident data</li>
+                            <li>Train core team on system operation and incident response</li>
+                            <li>Measure pilot results against baseline safety metrics</li>
+                            <li>Refine approach based on frontline feedback</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <div class="phase-label">Phase 3</div>
+                        <h4 class="phase-title">Scale & Integration</h4>
+                        <div class="phase-duration">Months 6-12</div>
+                        <ul class="phase-list">
+                            <li>Expand computer vision to all production areas</li>
+                            <li>Deploy predictive analytics across facility operations</li>
+                            <li>Launch adaptive safety training platform</li>
+                            <li>Integrate with existing safety management systems</li>
+                            <li>Establish continuous improvement feedback loops</li>
+                            <li>Build internal AI safety operations team</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to Explore This Further?</h3>
+            <p>This framework is just a starting point. A complete roadmap would be tailored to your specific safety challenges, data landscape, and operational priorities.</p>
+            <a href="mailto:j@resonatingventures.us?subject=GE%20Vernova%20Safety%20Roadmap%20Discussion&body=Hi%20J%2C%0A%0AI%27d%20like%20to%20discuss%20the%20AI%20safety%20roadmap%20framework%20you%20shared.%0A%0ABest%20time%20to%20connect%3A%20%0A%0AThanks%2C%0AAshok" class="cta-button">Let's Discuss →</a>
+        </div>
+    </div>
+
+    <footer>
+    
